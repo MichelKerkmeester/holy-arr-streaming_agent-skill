@@ -1,0 +1,20 @@
+# OS-generated files
+.DS_Store
+
+# Spec folders are tracked; this overrides the global /specs ignore
+!/specs/
+
+# specs/personal/: spec folders about this one setup stay on this machine. The track, .gitkeep and README.md are tracked
+/specs/personal/*
+!/specs/personal/.gitkeep
+!/specs/personal/README.md
+!/specs/personal/z_archive/
+/specs/personal/z_archive/*
+!/specs/personal/z_archive/.gitkeep
+!/specs/personal/z_archive/README.md
+
+# Deep-loop write-containment snapshots copy files from the whole working tree, so they never enter the repository
+specs/**/containment/
+
+# local/: this NAS's real addresses, port, history and compose file. Never commit it
+/local/

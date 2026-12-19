@@ -1,0 +1,59 @@
+name: qbittorrent
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - TZ=Etc/UTC
+      - VPN_SERVICE_PROVIDER=protonvpn
+      - VPN_TYPE=wireguard
+      - SERVER_COUNTRIES=Netherlands
+      - PORT_FORWARD_ONLY=on
+      - VPN_PORT_FORWARDING=on
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
+      - WIREGUARD_MTU=1320
+      - VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c 'wget -O- -nv --retry-connrefused --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
+    secrets:
+      - wireguard_private_key
+    ports:
+      - 192.168.1.10:8080:8080
+      - 6262:6262
+    restart: unless-stopped
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /volume1/docker/qbittorrent/config:/config
+      - /volume1/media:/data
+    restart: unless-stopped
+  holyarrs:
+    image: holyarrs/holyarrs:latest
+    container_name: holyarrs
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Etc/UTC
+      - UMASK=022
+    volumes:
+      - /volume1/docker/holyarrs/config:/config
+      - /volume1/media:/data
+    restart: unless-stopped
+secrets:
+  wireguard_private_key:
+    file: /volume1/docker/qbittorrent/secrets/wireguard_private_key
