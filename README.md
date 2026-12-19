@@ -2,9 +2,9 @@
 
 # HolyArrs - Home Streaming Server Operator - Agent Skill
 
-[![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/holy-streaming-agent-cli-skill?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/holy-streaming-agent-cli-skill/stargazers)
-[![License](https://img.shields.io/github/license/MichelKerkmeester/holy-streaming-agent-cli-skill?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/holy-streaming-agent-cli-skill?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/holy-streaming-agent-cli-skill/commits/main)
+[![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/holy-arr-streaming_agent-skill?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/holy-arr-streaming_agent-skill/stargazers)
+[![License](https://img.shields.io/github/license/MichelKerkmeester/holy-arr-streaming_agent-skill?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/holy-arr-streaming_agent-skill?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/holy-arr-streaming_agent-skill/commits/main)
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
@@ -126,8 +126,8 @@ Skip this step if HolyArrs, qBittorrent and gluetun already run on your NAS. The
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/MichelKerkmeester/holy-streaming-agent-cli-skill.git
-cd holy-streaming-agent-cli-skill
+git clone https://github.com/MichelKerkmeester/holy-arr-streaming_agent-skill.git
+cd holy-arr-streaming_agent-skill
 ```
 
 ### Replace the Examples First
