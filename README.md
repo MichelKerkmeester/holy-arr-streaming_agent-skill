@@ -368,7 +368,7 @@ Test Plex in HolyArrs under Media servers, then scan the library in Plex. The st
 - **[→ Backups and Restore](references/backups-and-restore.md)** - what is saved and how to restore it
 - **[→ Troubleshooting](references/troubleshooting.md)** - symptom to fix
 - **[→ History and Open Items](references/history-and-open-items.md)** - timeline, to-do list, settled decisions
-- **[→ Latest Release Notes](changelog/v1.0.0.0.md)** - v1.0.0.0, the first release
+- **[→ Latest Release Notes](changelog/v1.0.1.0.md)** - v1.0.1.0, a plain opening for `AGENTS.md`
 
 **Checks**
 
