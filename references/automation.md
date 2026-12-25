@@ -62,7 +62,7 @@ Tested on 2026-11-18 (normal run, a wrong port, a stopped qBittorrent) and 2026-
 
 ## 4. UPDATE.SH
 
-The weekly job. Its steps are in [updates.md](./updates.md) §4. Earlier versions are kept beside it: `update.sh.pre-tunnel` and `update.sh.pre-vpncheck`.
+The weekly job. Its steps are in [updates.md](./updates.md) §4. Earlier versions are kept beside it: `update.sh.pre-tunnel`, `update.sh.pre-vpncheck` and `update.sh.pre-separate-pulls`. To go back to one, install it over `update.sh` as section 6 describes.
 
 ---
 
@@ -71,6 +71,7 @@ The weekly job. Its steps are in [updates.md](./updates.md) §4. Earlier version
 Both scripts write to `/volume1/docker/update.log`:
 - `===== weekly update start` / `end` frame a Sunday run, with `before:` and `after:` image lines.
 - `VPN check:` comes from update.sh's own IP check, and `vpn-check:` comes from vpn-check.sh.
+- `pull <service>:` lines appear only when a download failed. `ERROR not updated this week` means that service kept its version.
 - `backup:` gives the weekly archive and its size.
 
 Read the latest lines: `ssh -t nas 'sudo tail -20 /volume1/docker/update.log'`.

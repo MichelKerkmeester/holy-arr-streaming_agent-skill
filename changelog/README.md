@@ -22,6 +22,7 @@ Each release gets one file named after its version, such as `v1.0.0.0.md`. The f
 
 | File | Release |
 | --- | --- |
+| [`v1.0.2.0.md`](./v1.0.2.0.md) | Weekly updates that no longer block each other |
 | [`v1.0.1.0.md`](./v1.0.1.0.md) | A plain opening for `AGENTS.md` |
 | [`v1.0.0.0.md`](./v1.0.0.0.md) | The first release: references, health check, snapshot and playbook |
 

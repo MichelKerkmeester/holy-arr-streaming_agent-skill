@@ -36,13 +36,13 @@ Use it for "is there a new version", "what's new", "update", and for any outage 
 3. What changed: `gh release view <version> -R HolyArrs/HolyArrs --json body -q .body`. Release tags have no `v` (`1.3.0`). Note that `holyarrs.com/whats-new` is a screen gallery, not a changelog, and `holyarrs.com/news` lags behind the releases.
 4. Tell the operator what matters for **this** setup: qBittorrent, VPN, Plex, privacy and outbound calls, settings that move or switch on. Flag anything that phones home.
 
-HolyArrs never installs updates by itself. Its Status page and Settings, Health checks only say a version is out. The check asks api.github.com and sends only `User-Agent: HolyArrs/<version>`, through the VPN. It is on, and it may stay on.
+HolyArrs never installs updates by itself. Its Status page and Settings, Health checks only say a version is out. The check asks updates.holyarrs.com, or api.github.com when that does not answer, and sends only `User-Agent: HolyArrs/<version>`, through the VPN. It is on, and it may stay on.
 
 ---
 
 ## 3. UPDATE HOLYARRS ON REQUEST
 
-This is the procedure that ran on 2026-11-18 (1.1.4 -> 1.2.0), 2026-11-24 (1.2.0 -> 1.3.0), 2026-11-25 (1.3.0 -> 1.3.1), 2026-11-28 (1.3.1 -> 1.3.6), 2026-11-30 (1.3.6 -> 1.3.11), 2026-12-04 (1.3.11 -> 1.3.22), 2026-12-08 (1.3.22 -> 1.3.32), 2026-12-18 (1.3.32 -> 1.4.5, the first under `sudo` with the operator's password) and 2026-12-19 (1.4.5 -> 1.4.7, one script run once under `sudo`). It takes about five minutes, or about ten when gluetun is recreated too.
+This is the procedure that ran on 2026-11-18 (1.1.4 -> 1.2.0), 2026-11-24 (1.2.0 -> 1.3.0), 2026-11-25 (1.3.0 -> 1.3.1), 2026-11-28 (1.3.1 -> 1.3.6), 2026-11-30 (1.3.6 -> 1.3.11), 2026-12-04 (1.3.11 -> 1.3.22), 2026-12-08 (1.3.22 -> 1.3.32), 2026-12-18 (1.3.32 -> 1.4.5, the first under `sudo` with the operator's password), 2026-12-19 (1.4.5 -> 1.4.7, one script run once under `sudo`) and 2026-12-25 (1.4.7 -> 1.4.14, the same way). It takes about five minutes, or about ten when gluetun is recreated too.
 
 1. Run the health check first: `bash scripts/health-check.sh` from this folder's root. Fix anything red before updating.
 2. Back up the settings, root-only:
@@ -69,14 +69,14 @@ qBittorrent and gluetun update the same way. Pull `qbittorrent` or `gluetun` ins
 
 DSM task **holyarrs-weekly-update** (id 7) runs `sh /volume1/docker/update.sh` as root every Sunday at 04:00. It:
 1. logs each image's version and digest before,
-2. pulls and recreates the `qbittorrent` project (all three images, `:latest`),
+2. pulls the three images of the `qbittorrent` project (`:latest`) one at a time, with up to three tries a minute apart, then starts the whole project. An image that still fails keeps its current version, and the log says `pull <service>: ERROR not updated this week`,
 3. logs the versions after,
 4. waits for a healthy VPN and checks qBittorrent's public IP is not the home IP, and stops qBittorrent if it is,
 5. runs `vpn-check.sh`,
 6. writes `/volume1/docker/backups/settings-<date>.tgz` (HolyArrs's master key and backups, plus the qbittorrent folder with the compose file, qBittorrent settings and the VPN key) and keeps the newest 8,
 7. prunes unused images.
 
-So a new HolyArrs installs by itself on the next Sunday unless a version is pinned. The script is copied in [`../assets/nas-snapshot/update.sh`](../assets/nas-snapshot/update.sh).
+So a new HolyArrs installs by itself on the next Sunday unless a version is pinned. Before 2026-12-25 the job pulled all three images in one step, so one registry that did not answer blocked every update. The script is copied in [`../assets/nas-snapshot/update.sh`](../assets/nas-snapshot/update.sh).
 
 ---
 

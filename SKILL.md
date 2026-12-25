@@ -2,7 +2,7 @@
 name: sk-holyarrs-nas
 description: Operate, update and troubleshoot the home Synology NAS running HolyArrs, qBittorrent, Proton VPN, Plex and Home Assistant.
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch]
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 <!-- Keywords: holyarrs, nas, synology, ds224+, genesis, qbittorrent, gluetun, proton vpn, wireguard, plex, home assistant, docker compose, update holyarrs, holyarrs update, vpn check, firewalled, port forwarding, dsm, task scheduler, media server, apple tv, downloads, seeding, backups -->
@@ -142,7 +142,7 @@ The task is complete when:
 
 ### Templates and Assets
 
-- `assets/nas-snapshot/`: copies of `docker-compose.yml`, `update.sh` and `vpn-check.sh` as of 2026-11-24.
+- `assets/nas-snapshot/`: copies of `docker-compose.yml`, `update.sh` and `vpn-check.sh` as of 2026-11-24, with `update.sh` refreshed on 2026-12-25.
 - `scripts/health-check.sh`: the read-only health check.
 
 ### Loading Notes

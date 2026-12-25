@@ -1,6 +1,6 @@
 ---
 title: "HolyArrs NAS Snapshot"
-description: "Copies of the Docker compose file and the two scheduled scripts that run on the NAS, kept as of 2026-11-24."
+description: "Copies of the Docker compose file and the two scheduled scripts that run on the NAS, with update.sh as of 2026-12-25 and the others as of 2026-11-24."
 trigger_phrases:
   - "holyarrs nas snapshot"
   - "nas compose file copy"
@@ -10,7 +10,7 @@ trigger_phrases:
 
 ## 1. OVERVIEW
 
-These are copies of three files on the NAS, taken on 2026-11-24. The NAS copies are the ones that run. A session reads these to see the exact settings without opening SSH.
+These are copies of three files on the NAS, taken on 2026-11-24, with `update.sh` refreshed on 2026-12-25. The NAS copies are the ones that run. A session reads these to see the exact settings without opening SSH.
 
 The two scripts run on the NAS under `/bin/sh`, so they stay POSIX shell. They are kept byte for byte as the NAS holds them and are not restyled here, because a copy that differs from the running file would mislead.
 
@@ -21,7 +21,7 @@ The two scripts run on the NAS under `/bin/sh`, so they stay POSIX shell. They a
 | File | What it does on the NAS |
 | --- | --- |
 | [`docker-compose.yml`](./docker-compose.yml) | The VPN project: `gluetun`, `qbittorrent` and `holyarrs`, with health checks, the port-sync command and restart rules |
-| [`update.sh`](./update.sh) | The weekly update. Logs image versions before and after, rechecks the VPN and keeps the newest 8 settings copies in `/volume1/docker/backups` |
+| [`update.sh`](./update.sh) | The weekly update. Pulls each image on its own with three tries, logs image versions before and after, rechecks the VPN and keeps the newest 8 settings copies in `/volume1/docker/backups` |
 | [`vpn-check.sh`](./vpn-check.sh) | The daily and boot-time VPN check. Restarts qBittorrent when it missed the forwarded port, and stops it if it ever uses the home IP |
 
 ---

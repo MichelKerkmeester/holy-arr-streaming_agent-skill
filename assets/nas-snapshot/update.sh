@@ -15,11 +15,29 @@ version_of() {
   "$DOCKER" image inspect "$1" --format '{{index .Config.Labels "org.opencontainers.image.version"}} {{index .RepoDigests 0}}' 2>/dev/null || echo "not present"
 }
 
+# One registry that does not answer must not hold back the other images, so each
+# service is pulled on its own. Timeouts and rate limits pass, so it tries three times.
+pull_service() {
+  try=1
+  while [ $try -le 3 ]; do
+    "$DOCKER" compose pull -q "$1" >> "$LOG" 2>&1 && return 0
+    log "pull $1: try $try of 3 failed"
+    [ $try -lt 3 ] && sleep 60
+    try=$((try + 1))
+  done
+  log "pull $1: ERROR not updated this week, it keeps its current version"
+  return 1
+}
+
 update_project() {
   dir="$1"; shift
   for image in "$@"; do log "$dir before: $image = $(version_of "$image")"; done
-  if ! (cd "/volume1/docker/$dir" && "$DOCKER" compose pull -q && "$DOCKER" compose up -d) >> "$LOG" 2>&1; then
-    log "$dir ERROR: pull or start failed; check the lines above"
+  if cd "/volume1/docker/$dir"; then
+    for service in $("$DOCKER" compose config --services 2>> "$LOG"); do pull_service "$service"; done
+    "$DOCKER" compose up -d >> "$LOG" 2>&1 || log "$dir ERROR: start failed; check the lines above"
+    cd / || return 1
+  else
+    log "$dir ERROR: project folder not found"
   fi
   for image in "$@"; do log "$dir after:  $image = $(version_of "$image")"; done
 }

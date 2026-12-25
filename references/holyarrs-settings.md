@@ -13,7 +13,7 @@ version: 1.0.0.0
 
 # HolyArrs Settings
 
-HolyArrs 1.3.6 (since 2026-11-28). It keeps its settings in its database, so change them in the UI (through Aside, see [access.md](./access.md)) and read each one back after a reload.
+HolyArrs 1.4.14 (since 2026-12-25). It keeps its settings in its database, so change them in the UI (through Aside, see [access.md](./access.md)) and read each one back after a reload.
 
 ---
 

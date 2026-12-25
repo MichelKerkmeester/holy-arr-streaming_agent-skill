@@ -90,7 +90,7 @@ New key procedure (proven 2026-11-18):
 |---|---|---|
 | "Count this install" (per-country counter) | **Off** | Turned off 2026-11-17 after a Reddit post about calling home |
 | Metadata server `api.holyarrs.com` (titles, posters, Explore rows) | On, "HolyArrs server" | The operator kept it on the recommendation: it sends lookups and, like any request, an IP, which is the VPN's. "Your own keys" or "Off" are the stricter choices |
-| Update check to api.github.com | On, daily | Sends only `User-Agent: HolyArrs/<version>`, through the VPN |
+| Update check to updates.holyarrs.com (api.github.com as fallback) | On, daily | Sends only `User-Agent: HolyArrs/<version>`, through the VPN |
 | Trailer reader | Works, last good lookup shown on the health page | Turning trailers off is pending (see the open items) |
 | Sources Knaben, TorrentsCSV | On | The searches themselves, through the VPN |
 | Plugins (new in 1.3.0) | None installed | The log says this kernel cannot sandbox them (no Landlock), so they stay stopped unless the owner allows each one |
